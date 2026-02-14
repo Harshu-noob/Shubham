@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Will you be my Valentine? 💖</title>
+    <!-- Google Fonts: Poppins + Dancing Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Poppins:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #ffd9e8 0%, #fba6c9 100%);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .proposal-card {
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 48px 48px 32px 32px;
+            padding: 2rem 1rem;
+            box-shadow: 0 20px 40px rgba(214, 88, 130, 0.25);
+            text-align: center;
+            border: 2px solid rgba(255,255,240,0.6);
+            position: relative;
+            z-index: 50;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 51;
+        }
+
+        .bear-bounce {
+            font-size: clamp(2.8rem, 12vw, 5rem);
+            line-height: 1;
+            display: inline-block;
+            animation: bounce 1.2s infinite ease-in-out;
+            filter: drop-shadow(0 8px 12px rgba(255, 80, 120, 0.3));
+            margin-bottom: 0.2rem;
+            position: relative;
+            z-index: 52;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.8rem, 7vw, 3.5rem);
+            font-weight: 700;
+            color: #a12d5f;
+            text-shadow: 2px 2px 0 #ffe2ec;
+            margin: 0.1rem 0 0.2rem;
+            line-height: 1.3;
+            word-break: break-word;
+            padding: 0 5px;
+            max-width: 100%;
+            position: relative;
+            z-index: 52;
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-weight: 300;
+            color: #7f3f5a;
+            background: rgba(255,255,250,0.6);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: clamp(0.8rem, 3.5vw, 1.1rem);
+            margin-bottom: 0.7rem;
+            backdrop-filter: blur(2px);
+            max-width: 95%;
+            word-break: break-word;
+            position: relative;
+            z-index: 52;
+        }
+
+        .closing-line {
+            font-size: clamp(0.9rem, 4vw, 1.3rem);
+            font-weight: 400;
+            color: #761f47;
+            background: rgba(255, 235, 240, 0.7);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            margin: 0.5rem 0 1rem;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8);
+            word-break: break-word;
+            max-width: 100%;
+            position: relative;
+            z-index: 52;
+        }
+
+        .button-row {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(15px, 4vw, 40px);
+            flex-wrap: wrap;
+            margin-top: 0.8rem;
+            min-height: 80px;
+            position: relative;
+            z-index: 53;
+            padding: 0 5px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(145deg, #e3344f, #c2183a);
+            border: none;
+            color: white;
+            font-size: clamp(1.3rem, 5vw, 2.2rem);
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            box-shadow: 0 5px 0 #7f1129, 0 8px 16px rgba(210, 40, 80, 0.5);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 1px;
+            min-width: 120px;
+            border: 2px solid #ffe6ed;
+            position: relative;
+            z-index: 54;
+        }
+
+        .yes-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 0 #7f1129, 0 4px 8px rgba(210, 40, 80, 0.5);
+        }
+
+        .no-btn {
+            background: white;
+            border: 3px solid #e63946;
+            color: #e63946;
+            font-size: clamp(1.2rem, 4.5vw, 1.8rem);
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            min-width: 100px;
+            cursor: pointer;
+            transition: none; /* Remove transition to avoid any flicker */
+            box-shadow: 0 4px 8px rgba(180, 40, 60, 0.2);
+            position: relative;
+            z-index: 54;
+            white-space: nowrap;
+        }
+
+        .no-btn.runaway {
+            position: fixed !important;
+            z-index: 999999 !important; /* Max z-index */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            white-space: nowrap;
+            transform: none !important;
+            opacity: 1 !important;
+            display: block !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            transition: none !important;
+        }
+
+        .no-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Accepted state */
+        .accepted .question-area {
+            display: none !important;
+        }
+
+        .accepted .button-row .no-btn {
+            display: none !important;
+        }
+
+        .accepted .button-row {
+            justify-content: center;
+            min-height: auto;
+        }
+
+        .celebration {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 10px;
+            width: 100%;
+            position: relative;
+            z-index: 55;
+        }
+
+        .accepted .celebration {
+            display: flex;
+        }
+
+        .yay-text {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            color: #b32e54;
+            text-shadow: 0 0 10px #fff9, 0 0 20px #ffb6c1;
+            animation: pulse 1.8s infinite;
+            line-height: 1.2;
+            word-break: break-word;
+            max-width: 100%;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.15); opacity: 1; text-shadow: 0 0 30px #ffa5c3; }
+        }
+
+        .spinning-emoji {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            display: inline-block;
+            animation: spin 4s linear infinite;
+            filter: drop-shadow(0 0 12px gold);
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .message {
+            font-size: clamp(1.1rem, 5vw, 2rem);
+            background: rgba(255,255,240,0.7);
+            border-radius: 40px;
+            padding: 0.5rem 1.5rem;
+            color: #9f2b4b;
+            font-weight: 400;
+            backdrop-filter: blur(4px);
+            word-break: break-word;
+            max-width: 100%;
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            bottom: -20px;
+            font-size: clamp(1rem, 4vw, 2rem);
+            opacity: 0;
+            animation: floatUp linear forwards;
+            color: #ff165d;
+            text-shadow: 0 0 8px #ffb3c6;
+            will-change: transform, opacity;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.6);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-110vh) scale(1.2);
+            }
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            display: none;
+        }
+
+        .accepted #confetti-canvas {
+            display: block;
+        }
+
+        .accepted .hearts-container {
+            display: none;
+        }
+
+        /* Ultra small screens */
+        @media (max-height: 600px) {
+            .proposal-card {
+                padding: 1rem 0.8rem;
+                max-height: 90vh;
+            }
+            
+            .bear-bounce {
+                font-size: 2.2rem;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .subtitle {
+                font-size: 0.75rem;
+                padding: 0.2rem 1rem;
+            }
+            
+            .closing-line {
+                font-size: 0.8rem;
+                padding: 0.3rem 1rem;
+                margin: 0.2rem 0 0.5rem;
+            }
+            
+            .yes-btn {
+                font-size: 1.1rem;
+                padding: 0.3rem 1rem;
+                min-width: 90px;
+            }
+            
+            .no-btn {
+                font-size: 1rem;
+                padding: 0.25rem 0.8rem;
+                min-width: 80px;
+            }
+        }
+
+        /* Landscape mode */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .proposal-card {
+                padding: 0.5rem;
+            }
+            
+            .bear-bounce {
+                font-size: 2rem;
+                margin-bottom: 0;
+            }
+            
+            h1 {
+                font-size: 1.4rem;
+                margin: 0;
+            }
+            
+            .closing-line {
+                margin: 0.2rem 0 0.3rem;
+            }
+        }
+
+        .question-area {
+            width: 100%;
+            max-width: 100%;
+            overflow: visible;
+            position: relative;
+            z-index: 52;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body id="mainBody">
+    <div class="hearts-container" id="heartsContainer"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="proposal-card" id="proposalCard">
+        <div class="content-wrapper">
+            <div class="bear-bounce">🧸</div>
+
+            <div class="question-area" id="questionArea">
+                <h1>Will You Be My Valentine, [NAME]?</h1>
+                <div class="subtitle">Iske liye kafi time se soch rha tha...</div>
+                <div class="closing-line">"Kahani to sbki hoti hai, lekin hmari bat hi alag hai."</div>
+            </div>
+
+            <div class="button-row" id="buttonRow">
+                <button class="yes-btn" id="yesBtn">Yes</button>
+                <button class="no-btn" id="noBtn">No</button>
+            </div>
+
+            <div class="celebration" id="celebration">
+                <div class="yay-text">Yeahhh!!</div>
+                <div class="spinning-emoji">💖🥰💖</div>
+                <div class="message">Mujhe pta tha tum haa hi bologi...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const body = document.getElementById('mainBody');
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const heartsContainer = document.getElementById('heartsContainer');
+            
+            // ===== APNE 10 MSG YAHAN LIKHO =====
+            const cheekyMessages = [
+                "Nahi 😜",           // Msg 1
+                "Phir se 🤔",      // Msg 2
+                "Pakka? 🥺",          // Msg 3
+                "Mat kro na 😝",     // Msg 4
+                "Areyyy 😘",          // Msg 5
+                "Nahi manogi na 💕", // Msg 6
+                "Haa kar do na 😳",     // Msg 7
+                "Tum to achhi ho na 😊",       // Msg 8
+                "Haa nahi bol skti 🙈",   // Msg 9
+                "Bas bhi kro 💖" ,     // Msg 10
+                "Rehne bhi do 😩"
+            ];
+            // ================================
+
+            let msgIndex = 0;
+            let clickCount = 0;
+
+            // Function to ensure button is inside screen
+            function getSafePosition(left, top) {
+                const btnWidth = noBtn.offsetWidth;
+                const btnHeight = noBtn.offsetHeight;
+                const screenWidth = window.innerWidth;
+                const screenHeight = window.innerHeight;
+                
+                // Minimum margin from edges
+                const minMargin = 5;
+                
+                // Clamp values
+                let finalLeft = Math.max(minMargin, Math.min(left, screenWidth - btnWidth - minMargin));
+                let finalTop = Math.max(minMargin, Math.min(top, screenHeight - btnHeight - minMargin));
+                
+                return { left: finalLeft, top: finalTop };
+            }
+
+            // Function to check if position overlaps with Yes button
+            function isOverlappingYes(left, top) {
+                const yesRect = yesBtn.getBoundingClientRect();
+                const btnWidth = noBtn.offsetWidth;
+                const btnHeight = noBtn.offsetHeight;
+                
+                const btnRect = {
+                    left: left,
+                    right: left + btnWidth,
+                    top: top,
+                    bottom: top + btnHeight
+                };
+                
+                // Add margin of 60px around Yes button
+                const yesExpanded = {
+                    left: yesRect.left - 60,
+                    right: yesRect.right + 60,
+                    top: yesRect.top - 60,
+                    bottom: yesRect.bottom + 60
+                };
+                
+                return !(btnRect.right < yesExpanded.left || 
+                        btnRect.left > yesExpanded.right || 
+                        btnRect.bottom < yesExpanded.top || 
+                        btnRect.top > yesExpanded.bottom);
+            }
+
+            // Main function to move No button
+            function moveNoButton() {
+                if (body.classList.contains('accepted')) return;
+                
+                clickCount++;
+                console.log('Click #' + clickCount);
+                
+                // First, ensure button is visible and in runaway mode with max z-index
+                noBtn.classList.add('runaway');
+                noBtn.style.display = 'block';
+                noBtn.style.visibility = 'visible';
+                noBtn.style.opacity = '1';
+                noBtn.style.pointerEvents = 'auto';
+                noBtn.style.zIndex = '999999';
+                
+                // Get button dimensions
+                const btnWidth = noBtn.offsetWidth;
+                const btnHeight = noBtn.offsetHeight;
+                
+                // If dimensions are zero (hidden), set defaults
+                if (btnWidth === 0 || btnHeight === 0) {
+                    noBtn.style.width = 'auto';
+                    noBtn.style.height = 'auto';
+                }
+                
+                // Try up to 200 times to find a non-overlapping position
+                let attempts = 0;
+                let bestLeft = 10, bestTop = 10;
+                let found = false;
+                
+                while (attempts < 200) {
+                    // Random position within screen bounds
+                    const screenWidth = window.innerWidth;
+                    const screenHeight = window.innerHeight;
+                    
+                    const maxLeft = screenWidth - btnWidth - 10;
+                    const maxTop = screenHeight - btnHeight - 10;
+                    
+                    // If screen too small, force to 10,10
+                    if (maxLeft < 10 || maxTop < 10) {
+                        bestLeft = 10;
+                        bestTop = 10;
+                        break;
+                    }
+                    
+                    const left = 10 + Math.random() * (maxLeft - 10);
+                    const top = 10 + Math.random() * (maxTop - 10);
+                    
+                    if (!isOverlappingYes(left, top)) {
+                        bestLeft = left;
+                        bestTop = top;
+                        found = true;
+                        break;
+                    }
+                    attempts++;
+                }
+                
+                // If no non-overlapping position found, use last attempt's position
+                if (!found) {
+                    console.log('Could not find non-overlapping position, using fallback');
+                    // Use a position far from Yes button (bottom right)
+                    const screenWidth = window.innerWidth;
+                    const screenHeight = window.innerHeight;
+                    bestLeft = screenWidth - btnWidth - 20;
+                    bestTop = screenHeight - btnHeight - 20;
+                    
+                    // Ensure it's within bounds
+                    const safe = getSafePosition(bestLeft, bestTop);
+                    bestLeft = safe.left;
+                    bestTop = safe.top;
+                } else {
+                    // Ensure the chosen position is within bounds
+                    const safe = getSafePosition(bestLeft, bestTop);
+                    bestLeft = safe.left;
+                    bestTop = safe.top;
+                }
+                
+                // Apply position with !important inline styles
+                noBtn.style.setProperty('left', bestLeft + 'px', 'important');
+                noBtn.style.setProperty('top', bestTop + 'px', 'important');
+                noBtn.style.setProperty('position', 'fixed', 'important');
+                noBtn.style.setProperty('bottom', 'auto', 'important');
+                noBtn.style.setProperty('right', 'auto', 'important');
+                
+                // Change message
+                noBtn.innerText = cheekyMessages[msgIndex % cheekyMessages.length];
+                msgIndex++;
+                
+                console.log('Moved to:', bestLeft, bestTop);
+            }
+
+            // Event listeners for No button
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                moveNoButton();
+            });
+
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                moveNoButton();
+            }, { passive: false });
+
+            // Yes button click
+            yesBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                acceptProposal();
+            });
+            
+            yesBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                acceptProposal();
+            }, { passive: false });
+
+            function acceptProposal() {
+                body.classList.add('accepted');
+                heartsContainer.style.display = 'none';
+                
+                // Reset No button
+                noBtn.classList.remove('runaway');
+                noBtn.style.position = '';
+                noBtn.style.left = '';
+                noBtn.style.top = '';
+                noBtn.style.bottom = '';
+                noBtn.style.right = '';
+                noBtn.style.width = '';
+                noBtn.style.height = '';
+                noBtn.innerText = 'No';
+            }
+
+            // Floating hearts
+            function createFloatingHearts() {
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-float';
+                    
+                    const hearts = ['❤️', '🧡', '💖', '💕', '💗', '💓', '💘', '💝'];
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    
+                    const size = 0.8 + Math.random() * 1.5;
+                    const left = Math.random() * 100;
+                    const duration = 4 + Math.random() * 6;
+                    const delay = Math.random() * 4;
+                    
+                    heart.style.left = left + '%';
+                    heart.style.fontSize = size + 'rem';
+                    heart.style.animation = `floatUp ${duration}s linear ${delay}s infinite`;
+                    
+                    heartsContainer.appendChild(heart);
+                }
+            }
+
+            // Confetti
+            function startConfetti() {
+                const canvas = document.getElementById('confetti-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const pieces = [];
+                const colors = ['#ff6b6b', '#ff8e8e', '#ffb6c1', '#ffd1dc', '#ffd700', '#ffa07a', '#ff69b4', '#ff1493'];
+
+                for (let i = 0; i < 120; i++) {
+                    pieces.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height * 0.3,
+                        size: 3 + Math.random() * 5,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        speedX: (Math.random() - 0.5) * 2,
+                        speedY: 0.5 + Math.random() * 2,
+                        rotation: Math.random() * 360
+                    });
+                }
+
+                function drawConfetti() {
+                    if (!body.classList.contains('accepted')) return;
+                    
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    for (let p of pieces) {
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation * Math.PI / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+                        ctx.shadowBlur = 4;
+                        
+                        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                        
+                        ctx.restore();
+                        
+                        p.x += p.speedX;
+                        p.y += p.speedY;
+                        p.rotation += 0.5;
+                        
+                        if (p.y > canvas.height + 20) {
+                            p.y = -5;
+                            p.x = Math.random() * canvas.width;
+                        }
+                        if (p.x > canvas.width + 15) p.x = -15;
+                        if (p.x < -15) p.x = canvas.width + 15;
+                    }
+                    
+                    requestAnimationFrame(drawConfetti);
+                }
+                
+                drawConfetti();
+            }
+
+            // Handle resize
+            window.addEventListener('resize', function() {
+                if (noBtn.classList.contains('runaway') && !body.classList.contains('accepted')) {
+                    // Reposition to stay within new dimensions
+                    moveNoButton();
+                }
+                
+                const canvas = document.getElementById('confetti-canvas');
+                if (canvas) {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+            });
+
+            // Orientation change
+            window.addEventListener('orientationchange', function() {
+                setTimeout(() => {
+                    if (noBtn.classList.contains('runaway') && !body.classList.contains('accepted')) {
+                        moveNoButton();
+                    }
+                }, 100);
+            });
+
+            // Initialize
+            createFloatingHearts();
+
+            // Name change
+            const nameHeading = document.querySelector('h1');
+            if (nameHeading.innerText.includes('[NAME]')) {
+                nameHeading.innerText = nameHeading.innerText.replace('[NAME]', 'Riya');
+            }
+            
+            // Extra safety: check every 2 seconds that button is visible if runaway
+            setInterval(function() {
+                if (noBtn.classList.contains('runaway') && !body.classList.contains('accepted')) {
+                    const rect = noBtn.getBoundingClientRect();
+                    const screenWidth = window.innerWidth;
+                    const screenHeight = window.innerHeight;
+                    
+                    // Check if button is outside screen
+                    if (rect.right < 0 || rect.left > screenWidth || rect.bottom < 0 || rect.top > screenHeight) {
+                        console.log('Button outside screen, repositioning');
+                        moveNoButton();
+                    }
+                    
+                    // Also ensure visibility styles
+                    noBtn.style.display = 'block';
+                    noBtn.style.visibility = 'visible';
+                    noBtn.style.opacity = '1';
+                }
+            }, 2000);
+        })();
+    </script>
+</body>
+</html>
